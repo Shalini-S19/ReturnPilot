@@ -68,3 +68,73 @@ body {
 .content {
   padding: 24px;
 }
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+select {
+  padding: 8px 12px;
+  border: 1px solid #ccd2d9;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 14px;
+}
+
+.table th {
+  background: #f9fafb;
+  color: #555;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: #f1f5ff;
+}
+
+.error {
+  color: #c62828;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.badge-requested { background: #fff3cd; color: #8a6d00; }
+.badge-approved  { background: #d9ecff; color: #0b5cad; }
+.badge-rejected  { background: #fde0e0; color: #b42318; }
+.badge-refunded  { background: #d9f5e3; color: #1a7f45; }
+.badge-none      { background: #eceff1; color: #607d8b; }
+.badge-pending   { background: #fff3cd; color: #8a6d00; }
+.badge-processed { background: #d9ecff; color: #0b5cad; }
+.badge-completed { background: #d9f5e3; color: #1a7f45; }
