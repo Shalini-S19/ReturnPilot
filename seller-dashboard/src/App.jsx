@@ -1,12 +1,21 @@
-import { useEffect } from "react";
-import { getReturns } from "./api/returnsApi";
+import { Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Dashboard from "./pages/Dashboard";
+import Returns from "./pages/Returns";
+import ReturnDetails from "./pages/ReturnDetails";
+import Analytics from "./pages/Analytics";
 
 function App() {
-  useEffect(() => {
-    getReturns().then((data) => console.log(data));
-  }, []);
-
-  return <h1>ReturnPilot Seller Dashboard</h1>;
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/returns" element={<Returns />} />
+        <Route path="/returns/:id" element={<ReturnDetails />} />
+        <Route path="/analytics" element={<Analytics />} />
+      </Route>
+    </Routes>
+  );
 }
 
 export default App;
