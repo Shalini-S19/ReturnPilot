@@ -138,3 +138,78 @@ select {
 .badge-pending   { background: #fff3cd; color: #8a6d00; }
 .badge-processed { background: #d9ecff; color: #0b5cad; }
 .badge-completed { background: #d9f5e3; color: #1a7f45; }
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #4f7cff;
+  text-decoration: none;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.description {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eef0f3;
+}
+
+textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 10px;
+  border: 1px solid #ccd2d9;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.actions,
+.confirm-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.confirm-box p {
+  width: 100%;
+  margin: 0 0 4px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-approve { background: #1a7f45; }
+.btn-reject  { background: #c62828; }
+.btn-cancel  { background: #78909c; }
