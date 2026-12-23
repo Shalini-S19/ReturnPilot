@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/returns
+description: ""
+url: http://127.0.0.1:5000/api/returns
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"refund_status\": \"Completed\"\r
+
+    }"
+order: 2000
