@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/returns
+description: ""
+url: http://127.0.0.1:5000/api/returns
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"customer_name\": \"Sanjay\",\r
+
+    \  \"email\": \"sanjay@gmail.com\",\r
+
+    \  \"order_id\": \"ORD1002\",\r
+
+    \  \"product_name\": \"Bluetooth Speaker\",\r
+
+    \  \"reason\": \"Defective product\",\r
+
+    \  \"description\": \"The speaker is not turning on.\"\r
+
+    }"
+order: 1000

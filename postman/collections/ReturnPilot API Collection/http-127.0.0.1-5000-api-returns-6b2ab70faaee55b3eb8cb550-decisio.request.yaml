@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/returns/6b2ab70faaee55b3eb8cb550/decision
+description: ""
+url: http://127.0.0.1:5000/api/returns/6b2ab70faaee55b3eb8cb550/decision
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"decision\": \"Approved\"\r
+
+    }"
+order: 3000
