@@ -1,4 +1,5 @@
 
+import re
 from flask import Blueprint, request, jsonify
 from datetime import datetime, timezone
 from bson import ObjectId
@@ -14,12 +15,14 @@ def create_return():
 
     data = request.get_json(silent=True)
 
+    # Validate JSON
     if not isinstance(data, dict):
         return jsonify({
             "status": "error",
             "message": "Please provide valid JSON data"
         }), 400
 
+    # Required fields
     required_fields = [
         "customer_name",
         "email",
@@ -35,13 +38,31 @@ def create_return():
                 "message": f"{field} is required"
             }), 400
 
+    # Validate email format
+    email = data["email"].strip()
+
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        return jsonify({
+            "status": "error",
+            "message": "Please provide a valid email address"
+        }), 400
+
+    # Validate optional description
+    description = data.get("description", "")
+
+    if not isinstance(description, str):
+        return jsonify({
+            "status": "error",
+            "message": "Description must be a string"
+        }), 400
+
     return_data = {
         "customer_name": data["customer_name"].strip(),
-        "email": data["email"].strip(),
+        "email": email,
         "order_id": data["order_id"].strip(),
         "product_name": data["product_name"].strip(),
         "reason": data["reason"].strip(),
-        "description": data.get("description", ""),
+        "description": description.strip(),
         "status": "Pending",
         "refund_status": "Not Initiated",
         "created_at": datetime.now(timezone.utc)
